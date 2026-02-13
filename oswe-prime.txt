@@ -1,0 +1,141 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: Finding: I'll open ISSUES.md to review each reported issue and assign labels with rationale and required context. I'll read the file now.
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/ISSUES.md)
+
+## Issue labeling and maintainer notes ✅
+
+Below I labelled every issue in ISSUES.md, gave a short maintainer rationale, listed the prior knowledge required, and — when *not* suitable for new contributors — described what could go wrong.
+
+---
+
+### Issue 1 — Add missing `aria-label` to icon-only buttons in Modal and Layout header
+- **Label:** Good First Issue ✅  
+- **Why:** Small, well-scoped accessibility fix. Changes are limited to a few components and should not affect core behavior.  
+- **Required context:** Familiarity with the Modal/Layout components and the repo’s existing accessibility patterns (search for other `aria-label` uses).  
+- **If not for a newcomer:** N/A — safe for first-timers.
+
+---
+
+### Issue 2 — Add a "Reporting bugs" subsection to CONTRIBUTING.md
+- **Label:** Good First Issue ✅  
+- **Why:** Documentation-only change, tiny scope, low risk, easy review.  
+- **Required context:** Basic repo docs style; no code knowledge needed.  
+- **If not for a newcomer:** N/A — safe for first-timers.
+
+---
+
+### Issue 3 — Add unit tests for `formatNumber`, `formatPercent`, and `formatDate`
+- **Label:** Good First Issue ✅  
+- **Why:** Well-bounded, observable outcomes, low risk. Tests improve coverage without touching production logic.  
+- **Required context:** Knowledge of the project test runner (Vitest/Jest) and where tests live (follow existing test patterns).  
+- **If not for a newcomer:** N/A — suitable as a first PR if guidance points to test setup.
+
+---
+
+### Issue 4 — Implement keyboard-accessible focus trap inside Modal when open
+- **Label:** Help Wanted 🟡  
+- **Why:** Accessibility-important but more invasive — needs careful focus management and regression checks. Reviewers will want an accessibility test plan.  
+- **Required context:** Familiarity with Modal implementation, keyboard/A11y patterns (focus-trap or roving focus), and testing keyboard behavior.  
+- **What can go wrong for a newcomer:** Incorrect focus handling can break keyboard navigation or trap focus permanently; regressions could make the UI unusable for keyboard/screen‑reader users.
+
+---
+
+### Issue 5 — Add optional loading state and disabled prop to Button component
+- **Label:** Help Wanted 🟡  
+- **Why:** API surface change that must remain backward compatible and consistent across the app; requires updating usages and tests.  
+- **Required context:** Understanding of the Button implementation, existing usages across the codebase, and styling/theming conventions.  
+- **What can go wrong for a newcomer:** Breaking existing Button behavior, introducing visual regressions, or creating inconsistent UX if some usages aren’t updated.
+
+---
+
+### Issue 6 — Refactor Dashboard chart into a reusable `BarChart` component
+- **Label:** Help Wanted 🟡  
+- **Why:** Non-trivial refactor and API design decision; requires consistent behavior, prop typing, and docs.  
+- **Required context:** Knowledge of Dashboard internals, chart rendering logic, and component export patterns.  
+- **What can go wrong for a newcomer:** Breaking the Dashboard display, creating an inconsistent component API, or duplicating logic that should stay shared.
+
+---
+
+### Issue 7 — Replace hardcoded API base URL with env-based configuration
+- **Label:** Good First Issue ✅  
+- **Why:** Clear, limited change (update api.ts + README). Uses standard Vite pattern (`import.meta.env`). Low-risk if tests and docs updated.  
+- **Required context:** Basic Vite env usage (`VITE_*`), where `api.ts` is located, and README/documentation conventions.  
+- **What can go wrong for a newcomer:** Minimal — missing to document the env variable or accidentally committing secrets (the latter must be avoided).
+
+---
+
+### Issue 8 — Implement authentication flow and token storage for API requests
+- **Label:** Neither ⚠️  
+- **Why:** Large, security-sensitive feature requiring design decisions, backend coordination, and careful handling of tokens. Not suitable as a simple community task without clear specs.  
+- **Required context:** Deep knowledge of app auth design, API contract, security best practices, and possibly backend changes.  
+- **What can go wrong for a newcomer:** Introducing security vulnerabilities (token leaks, XSS), breaking auth flows, or diverging from required backend contracts.
+
+---
+
+### Issue 9 — Add server-side validation and sanitization for user inputs before persisting
+- **Label:** Neither ⚠️  
+- **Why:** This repository is frontend-focused; server-side work is out of scope here and requires backend access and design.  
+- **Required context:** Backend codebase, API schema, and security/validation policies.  
+- **What can go wrong for a newcomer:** Attempting this in the frontend repo yields incomplete fixes and can create a false sense of safety — real protection must be implemented server-side.
+
+---
+
+### Issue 10 — Refactor global state: introduce a single store for theme and user preferences
+- **Label:** Help Wanted 🟡  
+- **Why:** Architectural change with cross-cutting impact. Valuable but requires careful API design and migration strategy.  
+- **Required context:** Knowledge of current component usage of preferences (Layout, other components), and React Context or chosen store approach.  
+- **What can go wrong for a newcomer:** Inconsistent state behavior, regressions in theme handling, or introducing unnecessary complexity.
+
+---
+
+### Issue 11 — Improve Input component: support prefix/suffix slots and clear button
+- **Label:** Help Wanted 🟡  
+- **Why:** Component enhancement with API surface changes and accessibility considerations; medium risk but straightforward for contributors familiar with components.  
+- **Required context:** Familiarity with the `Input` component implementation, props typing, and accessibility (labeling, keyboard behavior).  
+- **What can go wrong for a newcomer:** Breaking existing `Input` usages, creating inaccessible clear button behavior, or introducing layout regressions.
+
+---
+
+## Quick maintainer recommendations (next steps) 💡
+1. Mark **Issues 1, 2, 3, 7** with the `Good First Issue` tag in the issue tracker and add step‑by‑step acceptance criteria. ✅  
+2. Add design notes or an RFC for **Issues 4, 5, 6, 10, 11** and tag them `Help Wanted` with “needs discussion” if API decisions are needed. 🛠️  
+3. For **Issues 8 and 9** close or move to a backend repo / project board and add guidance that these require backend design and security review. ⚠️
+
+---
+
+Would you like me to:
+- add these labels and update ISSUES.md with suggested label badges and one-line contributor hints, or  
+- create issue templates / labels in the repo to match these decisions?
+
+(Select one and I’ll implement it.)
