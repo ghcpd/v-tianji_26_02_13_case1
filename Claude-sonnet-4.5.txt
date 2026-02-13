@@ -1,0 +1,361 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: I'll analyze the issues in your repository and provide labeling recommendations from a maintainer's perspective. Let me start by reading the ISSUES.md file. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/ISSUES.md)
+
+Let me examine key files to understand the codebase structure and provide informed assessments.      
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Modal/Modal.tsx#1-1), lines 1 to 50
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Layout/Layout.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Button/Button.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Dashboard/Dashboard.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/utils/format.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/services/api.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/CONTRIBUTING.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Input/Input.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/package.json)
+
+Now I'll analyze each issue from a maintainer's perspective:
+
+---
+
+## **Issue 1: Add missing `aria-label` to icon-only buttons**
+
+**Label:** **Good First Issue**
+
+**Reasoning:**
+This is an ideal first contribution. The task is highly specific: add `aria-label` attributes to the close button (×) in Modal.tsx and any icon-only buttons in Layout.tsx. The scope is bounded to 1-2 files, and the solution pattern is straightforward (`aria-label="Close"` or similar).
+
+**Context Required:** Minimal. A contributor needs only to understand basic HTML accessibility attributes and locate the mentioned components. The issue explicitly references "existing patterns," but the change is so simple that even without knowing those patterns, the PR would be easy to review and adjust.
+
+**Risk:** Very low. Adding an aria-label cannot break visual UI or functionality. A reviewer can easily verify correctness.
+
+**If a newcomer attempted:** Worst case, they might choose suboptimal wording (e.g., "X button" instead of "Close") or miss one button. Both are trivial to fix in review.
+
+---
+
+## **Issue 2: Add "Reporting bugs" subsection to CONTRIBUTING.md**
+
+**Label:** **Good First Issue**
+
+**Reasoning:**
+This is a documentation-only task with explicit placement instructions ("after 'How to Contribute'") and content guidance (steps to reproduce, expected vs actual, environment). The contributor writes a few bullet points following the existing tone and structure of CONTRIBUTING.md.
+
+**Context Required:** None. The contributor doesn't need to understand the codebase at all. They're simply improving documentation based on clear instructions.
+
+**Risk:** Zero code risk. A poorly worded section can be refined in review without any technical consequence.
+
+**If a newcomer attempted:** At worst, they might be verbose or miss a detail. The maintainer can quickly edit or suggest rewording. This is a confidence-building task.
+
+---
+
+## **Issue 3: Add unit tests for format.ts**
+
+**Label:** **Help Wanted**
+
+**Reasoning:**
+While the functions in format.ts are simple and pure, this issue requires **setting up test infrastructure** (no test framework exists in package.json). A new contributor would need to:
+- Choose and install Vitest (or another testing library)
+- Configure the test runner
+- Add a test script to package.json
+- Write the actual tests
+
+This involves multiple decisions (test framework, file structure, naming conventions) that require familiarity with the project's preferences. The testing part is simple; the setup is not.
+
+**Context Required:** Understanding of the project's build system (Vite) and preferred testing patterns. A newcomer might choose Jest when the team prefers Vitest, or place tests in the wrong directory.
+
+**Risk:** Medium. Incorrect test configuration could fail in CI, conflict with the build process, or establish a bad pattern for future tests.
+
+**If a newcomer attempted:** They might configure tests in a way that doesn't align with the maintainer's vision (e.g., wrong directory structure, incompatible with Vite), requiring significant rework. The test setup is more opinionated than the tests themselves.
+
+**Note:** If test infrastructure already existed, this would be a Good First Issue.
+
+---
+
+## **Issue 4: Implement focus trap in Modal**
+
+**Label:** **Help Wanted**
+
+**Reasoning:**
+Focus trapping is a well-known accessibility pattern, but implementing it correctly requires:
+- Understanding of focus management APIs (`document.activeElement`, `focusin`/`focusout` events, `tabindex`)
+- Handling edge cases (no focusable elements, dynamically added content, nested modals)
+- Ensuring no regressions for mouse users or Escape key behavior (already implemented in Modal.tsx)
+
+This is **not a copy-paste task**. It requires testing across browsers and understanding of how the Modal interacts with the rest of the app.
+
+**Context Required:** Moderate. A contributor should understand React hooks, event handling, and accessibility best practices. They also need to review the existing Modal implementation to avoid breaking keyboard shortcuts.
+
+**Risk:** Medium-high. A naive implementation could:
+- Break existing Escape key functionality
+- Trap focus permanently if the modal doesn't close properly
+- Prevent focus from reaching browser UI (very bad UX)
+- Cause jitter or focus loss when the modal opens
+
+**If a newcomer attempted:** They might implement a basic version that works in simple cases but breaks with nested modals, portals, or when the modal content changes. A maintainer would spend significant time testing and refining the PR.
+
+---
+
+## **Issue 5: Add loading state to Button**
+
+**Label:** **Help Wanted**
+
+**Reasoning:**
+This requires extending the Button API in a backward-compatible way. While the technical implementation is straightforward (conditionally render a spinner, disable click), the **design decisions** are not:
+- Should `loading` automatically set `disabled`, or are they independent?
+- What does the loading indicator look like? (Spinner, text, both?)
+- How does this interact with existing variants (`ghost`, `primary`, etc.)?
+- Where should the spinner be positioned relative to children?
+
+These decisions affect every existing Button usage across the app. A newcomer might make choices that don't align with the maintainer's vision for the component library.
+
+**Context Required:** Understanding of the project's component design patterns, existing Button usages, and what "backward compatible" means in practice. A contributor should check how Button is used in Dashboard.tsx, Modal.tsx, etc.
+
+**Risk:** Medium. If the API is poorly designed, it could:
+- Break existing usages if not truly backward compatible
+- Introduce inconsistent styling
+- Make future enhancements harder (e.g., if `loading` and `disabled` are tightly coupled)
+
+**If a newcomer attempted:** They might add a simple `loading` prop without considering the interaction with `disabled`, or render the spinner in a way that breaks the layout for `size="sm"`. The maintainer would need to guide the design through multiple review rounds.
+
+---
+
+## **Issue 6: Refactor Dashboard chart into reusable BarChart**
+
+**Label:** **Help Wanted**
+
+**Reasoning:**
+This is a **refactoring and abstraction task**, not a bug fix. It requires:
+- Extracting inline chart code from Dashboard.tsx
+- Designing a flexible API (`data`, `colors`, `maxHeight`, `orientation`)
+- Ensuring the new component is reusable beyond the current use case
+- Updating exports and imports
+
+This involves **architectural thinking**: deciding what belongs in the component's API vs. what should be left to consumers. A newcomer might create an overly specific component (tied to the current Dashboard layout) or an overly generic one (too many config options).
+
+**Context Required:** Familiarity with:
+- The project's component structure (folder layout, index exports)
+- TypeScript prop typing conventions
+- How charts might be used elsewhere in the future (requires domain knowledge)
+
+**Risk:** Medium. A poorly abstracted component could:
+- Be unusable for future chart needs (forcing another refactor)
+- Break the existing Dashboard visualization
+- Introduce unnecessary complexity
+
+**If a newcomer attempted:** They might create a component that works for the current Dashboard but isn't truly reusable, or make the API too complex. The maintainer would need to review the design carefully and possibly request a redesign.
+
+---
+
+## **Issue 7: Replace hardcoded API URL with env config**
+
+**Label:** **Help Wanted**
+
+**Reasoning:**
+This is an **infrastructure and configuration task** that affects how the app is built and deployed. It requires:
+- Understanding Vite's environment variable handling (`import.meta.env`)
+- Knowing what should be configurable (just the base URL, or also timeouts, auth endpoints?)
+- Testing across dev, build, and preview modes
+- Documenting the change in README
+
+The change itself is simple (replace `const BASE_URL = '/api'` in api.ts), but the **implications are broad**. A newcomer might not realize that environment variables need to be prefixed with `VITE_`, or that they need to test the production build.
+
+**Context Required:** Familiarity with:
+- Vite's build system and environment variable handling
+- The project's deployment process (how does the URL change between dev and prod?)
+- What should be committed (.env.example vs .env)
+
+**Risk:** Medium. Incorrect configuration could:
+- Break API calls in production
+- Expose sensitive URLs in version control
+- Fail silently if the env variable isn't set
+
+**If a newcomer attempted:** They might forget to add `.env.example`, use the wrong prefix (e.g., `REACT_APP_` instead of `VITE_`), or not test the build output. The maintainer would need to verify the configuration works end-to-end.
+
+---
+
+## **Issue 8: Implement authentication flow**
+
+**Label:** **Neither**
+
+**Reasoning:**
+This is a **major feature**, not a well-scoped task. It involves:
+- Security decisions (where to store tokens, how to handle refresh)
+- Creating a login form or mock
+- Modifying the API service layer to inject tokens
+- Handling edge cases (expired tokens, logout, token not present)
+
+This requires **extensive discussion** before implementation. Decisions like "in memory or localStorage?" or "should we use a library like `react-query` or roll our own?" are **architectural** and need maintainer input. A PR submitted without prior discussion would likely be rejected or require major changes.
+
+**Context Required:** Deep understanding of:
+- Security best practices (XSS, token storage, HTTPS)
+- React patterns for auth (context, hooks, providers)
+- The project's API contract and error handling
+- Future requirements (OAuth, SSO, multi-factor)
+
+**Risk:** **Very high**. Poor implementation could:
+- Introduce security vulnerabilities (token leakage, XSS)
+- Break all API calls if tokens aren't injected correctly
+- Make future auth enhancements (e.g., refresh) difficult
+
+**If a newcomer attempted:** This would almost certainly go wrong. Auth is security-critical and architecturally significant. A newcomer might use localStorage (vulnerable to XSS), forget to handle token expiration, or create a tightly coupled auth system that's hard to extend. The maintainer would need to be deeply involved, making this unsuitable for external contribution without extensive scoping.
+
+**Maintainer perspective:** This should be broken down into smaller, discussed tasks (e.g., "Add Authorization header to apiGet/apiPost") **after** architectural decisions are made.
+
+---
+
+## **Issue 9: Server-side validation and sanitization**
+
+**Label:** **Neither**
+
+**Reasoning:**
+This issue describes **server-side work** (validation, sanitization, XSS protection), but this appears to be a **frontend repository** (React + Vite). Even if there's a backend component not shown here, this task is:
+- Security-critical
+- Broad in scope ("all relevant endpoints")
+- Backend infrastructure (not UI components)
+
+This is not appropriate for an external contributor without:
+- Detailed requirements from maintainers
+- Access to the backend codebase
+- Security expertise
+
+**Context Required:** 
+- Understanding of the entire API surface
+- Knowledge of what constitutes "user-generated content" in this app
+- Familiarity with server-side validation libraries and XSS prevention
+
+**Risk:** **Critical**. Incorrect implementation could:
+- Fail to prevent XSS or SQL injection
+- Break existing API contracts
+- Cause data loss if validation is too strict
+
+**If a newcomer attempted:** This would be inappropriate for an external contributor. Security validation must be designed and reviewed by maintainers or security experts. A newcomer might implement client-side validation thinking it's sufficient, or use an insecure sanitization library.
+
+**Maintainer perspective:** This should either be handled internally or scoped as a specific, well-reviewed task (e.g., "Validate email format on /signup endpoint") with clear acceptance criteria.
+
+---
+
+## **Issue 10: Refactor global state**
+
+**Label:** **Neither**
+
+**Reasoning:**
+This is a **core architectural decision**: how will the app manage shared state? Choices include:
+- React Context (built-in, but can cause re-render issues)
+- Zustand, Jotai, or another library (requires adding a dependency)
+- Custom hook with localStorage (simple but limited)
+
+These decisions have **long-term consequences** for:
+- Performance (unnecessary re-renders)
+- Developer experience (how easy is it to add new state?)
+- Bundle size (if adding a library)
+
+This requires **maintainer consensus** and understanding of the app's future needs. An external contributor cannot make these architectural choices without extensive discussion.
+
+**Context Required:**
+- Understanding of all current and future state needs
+- Knowledge of the team's preferences (library vs. built-in)
+- Familiarity with React Context pitfalls and optimization patterns
+
+**Risk:** **Very high**. The wrong choice could:
+- Introduce performance issues across the entire app
+- Lock the project into a suboptimal pattern
+- Require a future rewrite if the solution doesn't scale
+
+**If a newcomer attempted:** They would likely choose a solution that works for the immediate use case (theme preference) but doesn't scale to future needs (auth state, form state, etc.). Or they might over-engineer with a library when Context would suffice. The maintainer would need to be heavily involved in design discussions.
+
+**Maintainer perspective:** This should be decided by maintainers first, then potentially implemented with clear guidelines (e.g., "Implement Context-based theme store following this pattern").
+
+---
+
+## **Issue 11: Improve Input component**
+
+**Label:** **Help Wanted**
+
+**Reasoning:**
+This requires **extending the Input component API** to support prefix/suffix slots and a clear button. While the individual features are straightforward, the **design decisions** are complex:
+- How should prefix/suffix be passed? (React nodes, render props, specific props for common cases like icons?)
+- Where should the clear button appear? (inside the input as a suffix, or separately?)
+- How should this interact with `error` state (which already affects styling)?
+- How to maintain focus and accessibility (clear button must be keyboard-accessible)
+
+This is similar to Issue 5 (Button loading state): the implementation is medium difficulty, but the **API design** requires understanding of the component library's conventions and future use cases.
+
+**Context Required:**
+- Familiarity with how Input is currently used across the app
+- Understanding of accessibility (focus management, ARIA labels for clear button)
+- React patterns for flexible component APIs (slots, render props)
+- Existing component conventions in the project
+
+**Risk:** Medium. Poor design could:
+- Make the component difficult to use (too many props, confusing API)
+- Break existing Input usages if not backward compatible
+- Introduce accessibility issues (unfocusable clear button, screen reader problems)
+
+**If a newcomer attempted:** They might implement a working solution that doesn't align with the project's component patterns, or forget accessibility concerns (e.g., no aria-label on the clear button). The maintainer would need to review the API design carefully, potentially requiring iteration.
+
+---
+
+## **Summary Table**
+
+| Issue | Label | Primary Reason | Context Needed |
+|-------|-------|----------------|----------------|
+| 1. aria-label | **Good First Issue** | Simple, bounded, low-risk accessibility fix | Minimal |
+| 2. CONTRIBUTING.md | **Good First Issue** | Documentation only, explicit instructions | None |
+| 3. Unit tests | **Help Wanted** | Requires test infrastructure setup | Moderate (build system) |
+| 4. Focus trap | **Help Wanted** | Complex accessibility, multiple edge cases | Moderate (a11y patterns) |
+| 5. Button loading | **Help Wanted** | API design decisions, backward compatibility | Moderate (component patterns) |
+| 6. BarChart refactor | **Help Wanted** | Architectural abstraction, reusability design | Moderate (component architecture) |
+| 7. Env config | **Help Wanted** | Infrastructure change affecting build/deploy | Moderate (Vite, deployment) |
+| 8. Auth flow | **Neither** | Major feature, security-critical, needs discussion | Deep (security, architecture) |
+| 9. Server validation | **Neither** | Security-critical, backend work, too broad | Deep (security, backend) |
+| 10. Global state | **Neither** | Core architectural decision | Deep (architecture, future needs) |
+| 11. Input prefix/suffix | **Help Wanted** | Component API design, accessibility | Moderate (component patterns, a11y) |
+
+---
+
+**Key Takeaways for Maintainers:**
+
+- **Good First Issues (1, 2):** Can be completed independently with minimal context. Safe for newcomers to build confidence.
+
+- **Help Wanted (3, 4, 5, 6, 7, 11):** Welcome external contributions, but expect to provide guidance on design decisions, patterns, and testing. Reviewable by maintainers with moderate effort.
+
+- **Neither (8, 9, 10):** Require extensive discussion and architectural decisions before implementation. Not suitable for external contributors without maintainer-led scoping. Consider breaking these down or handling internally.
