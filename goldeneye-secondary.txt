@@ -1,0 +1,74 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/package.json)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Modal/Modal.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Layout/Layout.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/utils/format.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/services/api.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/services/metrics.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Dashboard/Dashboard.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Input/Input.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/types/index.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/types/api.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/hooks/useFetch.ts)
+
+## 🧩 Issue Labeling & Rationale
+
+| # | 🏷️ Label | 🔧 Maintainer Rationale | 📚 Required Context / Prior Knowledge | ⚠️ Risk for Newcomers (if not “Good First”) |
+|---|----------|-------------------------|---------------------------------------|---------------------------------------------|
+| 1 | ✅ **Good First Issue** | Adding `aria-label` to icon-only buttons in `Modal` close button (and any header icons) is a small, well-bounded change with low regression risk. | Basic React/JSX, ARIA accessible name patterns (“icon-only button needs an accessible label”), ability to run app and inspect DOM. | — |
+| 2 | ✅ **Good First Issue** | Adding a concise “Reporting bugs” subsection to CONTRIBUTING.md is documentation-only, scoped, and safe. | Markdown editing, understanding of typical OSS contributing guidelines. | — |
+| 3 | ✅ **Good First Issue** | Writing unit tests for `formatNumber`, `formatPercent`, `formatDate` in format.ts is clear and bounded. Might require adding a minimal test runner (e.g., Vitest) but impact is isolated. | Basic JS/TS testing familiarity; light knowledge of Vite projects; ability to add `npm` dev deps and scripts. | If a newcomer misconfigures the test runner or globals, CI scripts could fail, but blast radius is small and reviewable. |
+| 4 | 🆘 **Help Wanted** | Implementing a keyboard focus trap in `Modal` touches accessibility, focus management, and lifecycle cleanup. Errors can break keyboard navigation or trap focus improperly. | Strong React knowledge (refs, effect cleanup), a11y focus-trap patterns, cross-browser focus behavior. | A newcomer might create focus loops, forget returning focus to trigger, or leak event listeners—harming accessibility and UX. |
+| 5 | 🆘 **Help Wanted** | Adding `loading`/`disabled` props to `Button` affects a shared component and all call sites. Requires API design, backward compatibility, and possibly styling conventions. | Familiarity with component API design, prop typing, and app-wide button usage patterns; understanding of accessibility for disabled/loading states. | A newcomer could break existing buttons, double-disable, or create inconsistent UX/states across the app. |
+| 6 | 🆘 **Help Wanted** | Refactoring the inline chart in `Dashboard` into a reusable `BarChart` component affects component structure, props, exports, and styling. Needs alignment with existing component patterns. | Knowledge of project’s component folder/export conventions, prop typing, and layout/styling patterns; light data visualization concerns (scales, heights). | A newcomer might overfit to current data, break layout responsiveness, or mis-export the component, causing build/runtime issues. |
+| 7 | 🆘 **Help Wanted** | Replacing hardcoded API base URL with env-driven config (`import.meta.env.VITE_API_BASE_URL`) touches build config, deployments, and documentation. Missteps can break API calls across environments. | Vite env variable mechanics, deployment/build pipeline expectations, and `fetch` usage in api.ts; ability to update README. | A newcomer could introduce incorrect env handling, leading to 404s/failed API calls in dev/prod or leaking unintended URLs. |
+| 8 | 🆘 **Help Wanted** | Implementing auth flow and token storage is a larger feature requiring security decisions (storage, injection into fetch, refresh/logout). Needs coordination and design discussion. | App architecture understanding, secure token handling patterns, integration with api.ts, potential state management. | A newcomer might store tokens insecurely, log them inadvertently, or couple auth poorly—creating security and maintenance debt. |
+| 9 | 🚫 **Neither** | “Server-side validation and sanitization” is out-of-scope for this frontend-only repo (no server code present). Security-sensitive and needs backend context. | Backend stack knowledge (which isn’t in this repo), API contract definitions, security best practices. | A newcomer would have no server to modify; attempts could add dead code or false security assumptions, misguiding contributors. |
+| 10 | 🆘 **Help Wanted** | Introducing a global store for theme/preferences is an architectural change; must pick an approach (Context vs. store lib) consistent with project goals and avoid over-engineering. | Understanding of current theme usage, React Context/store patterns, TypeScript typing for shared state, and future scalability considerations. | A newcomer might choose an ill-fitting library, overcomplicate state, or break existing preference handling, leading to churn. |
+| 11 | 🆘 **Help Wanted** | Enhancing `Input` with prefix/suffix slots and a clear button requires careful API design, controlled/uncontrolled input handling, and accessibility for the clear control. | React form handling patterns, component composition, a11y for form controls, and backward compatibility with existing `Input` props. | A newcomer could break focus order, labels, or controlled value handling, causing subtle UX bugs and regressions. |
+
+---
+
+> ✅ **Summary:** Issues **1–3** are excellent on-ramps. Issues **4–8, 10, 11** need contributors with more context and should be labeled **Help Wanted**. Issue **9** is out-of-scope for this frontend repo—label **Neither** to avoid confusing contributors.
