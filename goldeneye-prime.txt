@@ -1,0 +1,123 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/ISSUES.md)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Modal/Modal.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Layout/Layout.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/services/api.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/utils/format.ts)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Button/Button.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Dashboard/Dashboard.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/src/components/Input/Input.tsx)
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/CONTRIBUTING.md)
+
+## 🏷️ Issue Labeling Summary
+
+| # | Title | Label | Rationale (high level) |
+|---|-------|-------|------------------------|
+| 1 | Add missing `aria-label` to icon-only buttons | ✅ **Good First Issue** | Small, bounded accessibility fix; low risk. |
+| 2 | Add “Reporting bugs” subsection to CONTRIBUTING.md | ✅ **Good First Issue** | Docs-only change; clear placement and content. |
+| 3 | Add unit tests for format.ts utilities | ✅ **Good First Issue** | Self-contained utilities; safe to add tests and minimal setup. |
+| 4 | Implement focus trap in Modal | 🆘 **Help Wanted** | Requires accessibility patterns and careful focus management. |
+| 5 | Add loading/disabled props to Button | ✅ **Good First Issue** | Additive API; kept backward compatible if defaults respected. |
+| 6 | Refactor Dashboard chart into reusable BarChart | 🆘 **Help Wanted** | Involves API design and refactor across files; needs alignment. |
+| 7 | Env-based API base URL config | 🆘 **Help Wanted** | Touches build/runtime config; needs Vite env familiarity. |
+| 8 | Implement auth flow + token storage | 🆘 **Help Wanted** | Security-sensitive, cross-cutting concerns; needs design discussion. |
+| 9 | Server-side validation/sanitization | 🚫 **Neither** | Out-of-scope for this frontend-only repo; missing backend surface. |
+|10 | Global state store for theme/preferences | 🆘 **Help Wanted** | Architectural choice; impacts multiple components. |
+|11 | Input prefix/suffix slots + clear button | 🆘 **Help Wanted** | API design + a11y nuances; moderate scope. |
+
+---
+
+### 🟢 Issue 1 — **Good First Issue**
+- **Why:** Very small, well-scoped accessibility fix (e.g., `Modal` close button in Modal.tsx). Low chance of regressions; easy to review.
+- **Required context:** Minimal React/ARIA familiarity; know where `Button` is defined.
+- **If a newcomer struggles:** Worst case is missing consistent labeling; easy to catch in review.
+
+### 🟢 Issue 2 — **Good First Issue**
+- **Why:** Docs-only addition to CONTRIBUTING.md; location and content are specified.
+- **Required context:** None beyond reading current CONTRIBUTING layout.
+- **If a newcomer struggles:** Style/tone mismatch is low risk and easily corrected.
+
+### 🟢 Issue 3 — **Good First Issue**
+- **Why:** Utilities (format.ts) are pure and isolated; adding Vitest (if missing) is straightforward. Scope is explicit (numbers, percent, date).
+- **Required context:** Basic Node/NPM, running tests; no deep repo knowledge.
+- **If a newcomer struggles:** Potentially misconfigured test runner, but harmless and caught in CI.
+
+### 🟡 Issue 4 — **Help Wanted**
+- **Why:** Focus traps are easy to get wrong (cycling, initial focus, escape handling, portals). Must avoid trapping focus permanently or breaking mouse users.
+- **Required context:** Accessibility patterns, React portals, focus management utilities.
+- **Newcomer risk:** Could regress keyboard accessibility or create focus leaks; harder to review without shared patterns.
+
+### 🟢 Issue 5 — **Good First Issue**
+- **Why:** Additive props (`loading`, `disabled`) on `Button` with sane defaults keep backward compatibility. Visual indicator can be simple text/spinner.
+- **Required context:** Basic React props, ensuring `disabled` passes through and `aria-busy`/`aria-live` considerations.
+- **If a newcomer struggles:** Might forget to gate `onClick` when loading, but easy to spot.
+
+### 🟡 Issue 6 — **Help Wanted**
+- **Why:** Requires extracting chart logic from `Dashboard` into `BarChart`, designing props (`{label,value}`, colors, orientation), updating exports/index, and ensuring equivalent rendering.
+- **Required context:** Project component structure, `types`, export patterns (`components/index.ts`), styling conventions.
+- **Newcomer risk:** API shape churn or inconsistent styling; risk of introducing a breaking change in chart layout.
+
+### 🟡 Issue 7 — **Help Wanted**
+- **Why:** Configuration touches runtime/build (Vite `import.meta.env`), must preserve dev defaults and document in README. Needs consideration for SSR/build pipelines and fallback.
+- **Required context:** Vite env variable conventions (`VITE_*`), api.ts usage, possibly test setup.
+- **Newcomer risk:** Misconfigured base URL could break all API calls; subtle to debug.
+
+### 🟡 Issue 8 — **Help Wanted**
+- **Why:** Cross-cutting auth (login form, token storage, request injection, refresh/logout) involves security decisions and architectural patterns.
+- **Required context:** API layer (api.ts), storage strategies, security best practices, possibly routing/guards.
+- **Newcomer risk:** Leaking tokens (localStorage misuse), broken auth flows, inconsistent error handling.
+
+### 🔴 Issue 9 — **Neither**
+- **Why:** Repo is frontend-only; there’s no server layer to modify. Implementing server-side validation would require standing up backend services beyond current scope.
+- **Required context:** Backend stack (absent), API contracts. This must be defined by maintainers first.
+- **Newcomer risk:** Wasted effort building a mock backend that won’t ship; divergent architecture.
+
+### 🟡 Issue 10 — **Help Wanted**
+- **Why:** Introducing global state (theme/preferences) is an architectural decision (Context vs store library) with ripple effects across Layout and future settings.
+- **Required context:** Project philosophy on state mgmt, theming tokens, persistence hooks (`useLocalStorage` exists).
+- **Newcomer risk:** Over-engineering or picking an incompatible state tool; could complicate future maintenance.
+
+### 🟡 Issue 11 — **Help Wanted**
+- **Why:** API design for `Input` prefix/suffix slots and clear button needs accessibility considerations (`aria-label` for clear, focus order), styling, and backward compatibility.
+- **Required context:** Component styling system, controlled vs uncontrolled inputs, shared form patterns.
+- **Newcomer risk:** Breaking existing inputs, inaccessible clear button, layout regressions.
+
+> ✅ **Next steps:** If you’d like, I can also propose acceptance criteria or starter checklists for each “Good First Issue” and guardrails for “Help Wanted” items to streamline reviews.
