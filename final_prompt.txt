@@ -1,0 +1,30 @@
+You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
