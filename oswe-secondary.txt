@@ -1,0 +1,131 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/ISSUES.md)
+
+I pulled the text of **ISSUES.md** and reviewed each of the eleven entries.  
+Below you’ll find my judgment for every issue along with the rationale a maintainer would use when deciding how to tag them for community contributions.
+
+---
+
+## ✅ Good First Issue
+
+These can be safely tackled by someone new to the codebase; they’re small, clearly scoped, and unlikely to break anything critical.
+
+1. **Add missing `aria-label` to icon-only buttons in Modal and Layout header**  
+   *Reasoning:* purely an audit & small markup change. The patterns already exist elsewhere, so a newcomer only needs to search for similar attributes and apply them. No deep architectural knowledge required; the change is confined to two components.  
+   *Context needed:* basic familiarity with JSX/React and a11y attributes.  
+   *Risk if mishandled:* nothing dramatic – at worst the label is incorrect or inconsistent; easily fixed on review.
+
+2. **Add a "Reporting bugs" subsection to CONTRIBUTING.md**  
+   *Reasoning:* editing documentation only. Bound to a specific part of a markdown file.  
+   *Context needed:* none beyond reading the existing CONTRIBUTING.md.  
+   *Risk if mishandled:* very low; errors can be corrected quickly.
+
+3. **Add unit tests for `formatNumber`, `formatPercent`, and `formatDate` in format.ts**  
+   *Reasoning:* writing tests for pure functions is a classic first‑timer task. The utilities are isolated, so there’s minimal impact on other code.  
+   *Context needed:* some awareness of the project’s test setup (Vitest/Jest) but the existing tests are a reference.  
+   *Risk if mishandled:* tests may be wrong or flaky – reviewers can suggest fixes without touching production code.
+
+7. **Replace hardcoded API base URL and add environment-based configuration for API origin**  
+   *Reasoning:* a simple refactor of api.ts plus a note in README. It’s mostly mechanical and easy to review.  
+   *Context needed:* basic understanding of Vite’s `import.meta.env` and the client‑side config pattern.  
+   *Risk if mishandled:* mis‑reading the env variable could break API requests, but it’s easy to test and correct.
+
+11. **Improve Input component: support prefix/suffix slots and clear button**  
+   *Reasoning:* component enhancement with local changes. It’s slightly bigger than the others but still bounded to one file plus maybe tests.  
+   *Context needed:* familiarity with the Input component and how props are passed; existing consumers are few, so checking for regressions is straightforward.  
+   *Risk if mishandled:* could accidentally change the component API or break styling, but review will catch that.
+
+---
+
+## 🔍 Help Wanted
+
+These tasks are suitable for community contributors who have spent some time with the repo and understand its patterns. They may involve design decisions, cross‑cutting code, or a risk of regression.
+
+4. **Implement keyboard-accessible focus trap inside Modal when open**  
+   - *Reasoning:* accessible modals are tricky; the implementation touches DOM focus management and may interact with other components.  
+   - *Context needed:* good grasp of how the Modal component is structured and how focus is currently managed.  
+   - *Why not for newbies:* a naive implementation can break keyboard navigation globally or conflict with existing focus logic. It may also require testing with assistive tools.
+
+5. **Add optional loading state and disabled prop to Button component**  
+   - *Reasoning:* modifying a widely‑used core component and keeping backward compatibility requires care.  
+   - *Context needed:* understanding of the component’s props and how it’s used across the app.  
+   - *Risks:* a wrong prop name or behavior could introduce subtle bugs in many places, so reviewers will want someone who knows the UI patterns.
+
+6. **Refactor Dashboard chart into a reusable BarChart component with configurable options**  
+   - *Reasoning:* extraction and generalization of UI logic is not trivial. It also involves TypeScript props, exports, and updating the dashboard.  
+   - *Context needed:* familiarity with the chart’s existing implementation and the components index.  
+   - *Risks:* poorly factored component could be hard to reuse or introduce breaking changes in the dashboard.
+
+8. **Implement authentication flow and token storage for API requests**  
+   - *Reasoning:* this is a non‑trivial feature involving forms, secure storage, and middleware for requests.  
+   - *Context needed:* deep understanding of the API service layer and security considerations.  
+   - *Risks:* insecure token handling or broken request flows; likely beyond a first-time contributor without guidance.
+
+10. **Refactor global state: introduce a single store for theme and user preferences**  
+   - *Reasoning:* architecting global state affects many parts of the UI. The “right” choice (Context vs. store library) isn’t obvious and may need discussion.  
+   - *Context needed:* broad view of the codebase and preference for consistency with other patterns.  
+   - *Risks:* a poorly chosen solution may add unnecessary complexity or fail to interoperate with existing code.
+
+---
+
+## ⚠️ Neither
+
+These issues aren’t a good fit for community triage under the current definitions.
+
+9. **Add server-side validation and sanitization for user inputs before persisting**  
+   - *Reasoning:* the repository appears to be a frontend UI project; there’s no server code to modify.  
+   - *Context needed:* extensive backend knowledge and access to API code.  
+   - *Why it’s unsuitable:* newcomers would be lost, and it’s outside the project’s scope.
+
+---
+
+### Summary table
+
+| Issue # | Suggested label     | Why?                                                                 | Context required                                 | Newcomer risk                                          |
+|--------:|---------------------|----------------------------------------------------------------------|--------------------------------------------------|--------------------------------------------------------|
+| 1       | Good First Issue    | Simple accessibility markup                                         | Basic a11y/JSX                                    | Minimal                                                |
+| 2       | Good First Issue    | Docs only                                                           | None                                             | None                                                   |
+| 3       | Good First Issue    | Isolated utility tests                                               | Test framework familiarity                       | Low                                                    |
+| 4       | Help Wanted         | Focus-trap logic & a11y                                              | Modal internals                                   | Could break keyboard navigation                        |
+| 5       | Help Wanted         | Core component API change                                            | Button usages across app                         | Break UI if mis‑applied                                |
+| 6       | Help Wanted         | Refactor + TypeScript props                                          | Chart code and exports                           | Poorly factored component                              |
+| 7       | Good First Issue    | Env config refactor + docs                                           | Vite env pattern                                 | API requests could fail, but easy to fix              |
+| 8       | Help Wanted         | Full auth workflow                                                   | API layer, security considerations                | Security/functional bugs                               |
+| 9       | Neither             | Backend task not in repo                                             | Server knowledge                                 | Out‑of‑scope                                            |
+|10       | Help Wanted         | Global state architecture                                            | Project‑wide understanding                        | Adds complexity or inconsistency                      |
+|11       | Good First Issue    | Component enhancement                                                  | Input component familiarity                      | Minor regressions easily caught                       |
+
+---
+
+🔧 **Next steps:** you can annotate your issue tracker with these labels (or update ISSUES.md accordingly) so contributors immediately know where to start or where to seek help.  
+This classification keeps the barrier low for newcomers while steering more complex work to people comfortable with the codebase.
