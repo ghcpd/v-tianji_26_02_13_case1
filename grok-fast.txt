@@ -1,0 +1,119 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/ISSUES.md)
+
+### Issue 1: Add missing `aria-label` to icon-only buttons in Modal and Layout header
+**Label:** Good First Issue
+
+**Reasoning:** This is a straightforward accessibility improvement with a clear, bounded scope focused on adding attributes to specific elements. It involves minimal risk to core functionality, as it's additive and doesn't change behavior—just enhances screen reader support. A maintainer would be comfortable reviewing this from a first-time contributor because it follows established patterns and doesn't require deep architectural knowledge.
+
+**Required context/knowledge:** Basic understanding of HTML accessibility attributes and familiarity with the Modal and Layout components (which can be gained by reading the code). No prior project history needed.
+
+### Issue 2: Add a "Reporting bugs" subsection to CONTRIBUTING.md
+**Label:** Good First Issue
+
+**Reasoning:** This is pure documentation work with an extremely clear scope and zero risk of breaking anything. It directly supports contributor onboarding, aligning with the goal of making the repository more welcoming. Maintainers would gladly accept this from newcomers as it improves the project's contributor experience without technical complexity.
+
+**Required context/knowledge:** None beyond basic Markdown editing. No codebase familiarity required.
+
+### Issue 3: Add unit tests for `formatNumber`, `formatPercent`, and `formatDate` in format.ts
+**Label:** Good First Issue
+
+**Reasoning:** Writing unit tests for utility functions is a safe, isolated task with low risk—tests don't affect production code unless they expose bugs in the functions themselves. The scope is well-defined, and it encourages good practices without requiring architectural changes. Maintainers would feel comfortable reviewing this, as it's a common entry point for contributors.
+
+**Required context/knowledge:** Basic knowledge of the testing framework (e.g., Vitest) and understanding the utility functions' expected behavior (easily gleaned from their code). Minimal project context needed.
+
+### Issue 4: Implement keyboard-accessible focus trap inside Modal when open
+**Label:** Help Wanted
+
+**Reasoning:** This requires implementing complex focus management logic, which can subtly break user experience if not done correctly (e.g., trapping focus improperly might confuse users or create accessibility regressions). While the scope is defined, it demands familiarity with modal behavior and keyboard navigation patterns, making it unsuitable for absolute beginners. Maintainers would want experienced contributors to handle this to ensure robust implementation.
+
+**Required context/knowledge:** Understanding of accessibility standards, modal component internals, and potential edge cases in focus handling. Prior knowledge of the project's modal usage and testing for regressions is beneficial.
+
+**What could go wrong if a newcomer attempted it:** A newcomer might implement a basic focus trap that works in simple cases but fails in edge scenarios (e.g., with nested focusable elements or screen readers), leading to poor UX or accessibility violations that require extensive rework.
+
+### Issue 5: Add optional loading state and disabled prop to Button component
+**Label:** Good First Issue
+
+**Reasoning:** Extending a component's API with optional props is a common, low-risk task that builds on existing patterns. It has a clear scope, maintains backward compatibility, and doesn't touch core logic. Maintainers would be fine with this from first-timers, as it's additive and testable.
+
+**Required context/knowledge:** Familiarity with the Button component's current structure and props (quickly learned from the code). Basic React knowledge for handling conditional rendering.
+
+### Issue 6: Refactor Dashboard chart into a reusable BarChart component with configurable options
+**Label:** Help Wanted
+
+**Reasoning:** Refactoring existing inline code into a reusable component involves design decisions (e.g., prop API, data structure) and requires understanding how the chart is currently used in Dashboard. There's moderate risk of introducing inconsistencies or breaking the visual layout. Maintainers would prefer contributors with some project familiarity to ensure the component fits the app's architecture.
+
+**Required context/knowledge:** Knowledge of the Dashboard component, current chart implementation, and data flow. Understanding of component reusability patterns in the project.
+
+**What could go wrong if a newcomer attempted it:** A newcomer might create a component that doesn't fully replicate the original chart's behavior or styling, leading to visual regressions or API mismatches that affect Dashboard functionality.
+
+### Issue 7: Replace hardcoded API base URL and add environment-based configuration for API origin
+**Label:** Good First Issue
+
+**Reasoning:** This is a configuration change with a clear, bounded scope and minimal risk—it only affects how the API client builds URLs. It's straightforward and doesn't alter core behavior. Maintainers would welcome this from newcomers as it improves deployability without deep context.
+
+**Required context/knowledge:** Basic understanding of environment variables in Vite and the API service file. No historical knowledge required.
+
+### Issue 8: Implement authentication flow and token storage for API requests
+**Label:** Help Wanted
+
+**Reasoning:** Authentication involves security-sensitive code (token handling, storage), architectural decisions (flow design), and integration across the app. The scope is broad and risky, potentially exposing vulnerabilities if mishandled. Maintainers would explicitly seek experienced help for this to ensure proper implementation.
+
+**Required context/knowledge:** Familiarity with the API service layer, security best practices, and how the app handles user sessions. Understanding of potential token refresh and logout scenarios.
+
+**What could go wrong if a newcomer attempted it:** A newcomer might implement insecure token storage (e.g., in localStorage without proper safeguards) or miss edge cases like token expiration, leading to security issues or broken auth flows that require major refactoring.
+
+### Issue 9: Add server-side validation and sanitization for user inputs before persisting
+**Label:** Help Wanted
+
+**Reasoning:** This issue mentions "server-side" validation, which may not align with this frontend project's scope (the repo appears client-side only). Even if interpreted as client-side validation, it involves security-critical code (XSS/injection protection) and API integration, with high risk of introducing vulnerabilities. Maintainers would want community help from those familiar with the stack to handle this properly.
+
+**Required context/knowledge:** Understanding of the API endpoints, validation libraries, and security practices. Knowledge of how errors are handled in the app.
+
+**What could go wrong if a newcomer attempted it:** A newcomer might implement weak validation that allows XSS or injection attacks, compromising user data and requiring urgent security patches.
+
+### Issue 10: Refactor global state: introduce a single store for theme and user preferences
+**Label:** Help Wanted
+
+**Reasoning:** Introducing global state management is an architectural change that requires deciding on a pattern (e.g., Context vs. library) and ensuring consistency across components. It has moderate risk of overcomplicating the app or conflicting with future features. Maintainers would seek help from contributors who understand the project's state needs.
+
+**Required context/knowledge:** Familiarity with existing state usage (e.g., in Layout) and React state management options. Understanding of the app's component hierarchy.
+
+**What could go wrong if a newcomer attempted it:** A newcomer might choose an inappropriate state solution (e.g., too heavy for the app's needs) or implement it in a way that causes performance issues or conflicts with other components.
+
+### Issue 11: Improve Input component: support prefix/suffix slots and clear button
+**Label:** Good First Issue
+
+**Reasoning:** Similar to the Button enhancement, this is an additive component improvement with a clear API design and low risk. It maintains backward compatibility and focuses on UI enhancements. Maintainers would be comfortable reviewing this from first-timers.
+
+**Required context/knowledge:** Understanding of the Input component's current structure and accessibility needs. Basic React knowledge for rendering slots.
