@@ -1,0 +1,203 @@
+User: You are a maintainer of an existing open-source frontend application who wants to make the repository more welcoming to external contributors.
+
+The repository contains an ISSUES.md describing several existing issues.
+
+For each issue, decide whether it should be labeled as:
+- Good First Issue
+- Help Wanted
+- Neither
+
+Apply the following definitions strictly:
+
+- Good First Issue:
+  Intentionally safe for new contributors.
+  Clear, bounded scope.
+  Low risk of breaking core behavior.
+  Minimal hidden context, historical knowledge, or architectural assumptions.
+  A maintainer would feel comfortable reviewing a PR from a first-time contributor.
+
+- Help Wanted:
+  Maintainers explicitly want community help.
+  May require familiarity with the codebase, prior design decisions, or discussion before implementation.
+  Risk and scope are acceptable for contributors who are not new to the project.
+
+For each issue:
+1. Choose the label.
+2. Explain your reasoning from a maintainer’s perspective.
+3. Explicitly mention what level of project context or prior knowledge is required.
+4. If the issue is *not* suitable for new contributors, explain what could go wrong if a newcomer attempted it.
+
+Focus on collaboration intent, contributor experience, and maintenance risk—not just technical difficulty.
+
+GitHub Copilot: I'll help you label the issues in your repository. Let me first read the ISSUES.md file to see what issues need to be classified. 
+
+Read [](file:///c%3A/Users/v-tianji/Desktop/ghcpd/v-tianji_26_02_13_case1/ISSUES.md)
+
+Looking at the ISSUES.md, I'll analyze each issue and provide my classification with detailed reasoning.
+
+---
+
+## Issue Classifications & Analysis
+
+### **Issue 1: Add missing `aria-label` to icon-only buttons**
+**Label:** ✅ **Good First Issue**
+
+**Reasoning:**  
+- **Scope:** Tightly bounded — audit two specific locations (Modal close button, Layout header) and add attributes.
+- **Risk:** Minimal — adding aria-labels is purely additive and cannot break existing functionality.
+- **Context required:** Very low. Newcomer only needs to understand basic accessibility principles and know where to find the buttons.
+- **Maintainer confidence:** High. Straightforward code review; the change is obvious and safe.
+
+---
+
+### **Issue 2: Add "Reporting bugs" subsection to CONTRIBUTING.md**
+**Label:** ✅ **Good First Issue**
+
+**Reasoning:**  
+- **Scope:** Extremely clear — add documentation in one file with bullet points.
+- **Risk:** None — purely documentation.
+- **Context required:** Minimal. No codebase knowledge needed; just follow the template provided in the issue.
+- **Maintainer confidence:** Very high. A newcomer's documentation can be gently edited if needed. Low barrier to entry.
+
+---
+
+### **Issue 3: Add unit tests for `formatNumber`, `formatPercent`, and `formatDate`**
+**Label:** ✅ **Good First Issue**
+
+**Reasoning:**  
+- **Scope:** Bounded — write tests for three specific utility functions with representative inputs.
+- **Risk:** Very low — tests don't affect production code; test files are isolated.
+- **Context required:** Low to moderate. The issue explicitly addresses test setup ("use existing runner or add minimal setup"). Newcomer needs basic test writing knowledge but not deep codebase familiarity.
+- **Maintainer confidence:** Reasonable. Tests are easy to verify; edge cases are specified. Utility functions are self-contained.
+- **Why not Help Wanted:** The scope is self-contained and low-risk. If a contributor struggles with test setup, the issue description gives clear guidance.
+
+---
+
+### **Issue 4: Implement keyboard-accessible focus trap inside Modal**
+**Label:** ⚠️ **Help Wanted**
+
+**Reasoning:**  
+- **Scope:** Well-focused but implementation is non-trivial. Requires handling Tab/Shift+Tab, focus events, and return-on-close behavior.
+- **Risk:** Medium-high. Incorrect focus management breaks keyboard navigation for *all* users and can trap assistive-technology users. Regressions are subtle and easy to miss.
+- **Context required:** Moderate to high. Contributor needs familiarity with:
+  - React refs and focus APIs
+  - Keyboard event handling patterns
+  - WCAG focus trap patterns and edge cases
+  - How the Modal component currently works
+- **Why not Good First Issue:** A newcomer unfamiliar with focus management could implement something that appears to work but has accessibility regressions (e.g., focus not cycling correctly, or not handling nested focusable elements). Maintenance risk is real.
+
+---
+
+### **Issue 5: Add optional loading state and disabled prop to Button component**
+**Label:** ✅ **Good First Issue**
+
+**Reasoning:**  
+- **Scope:** Clear and bounded — extend the Button API with two optional props and their styling/behavior.
+- **Risk:** Low. The issue explicitly requires backward compatibility; existing usages won't break.
+- **Context required:** Low. Newcomer just needs to understand the current Button props and add new ones with appropriate logic.
+- **Maintainer confidence:** High. Change is localized to one component. Testing is straightforward.
+
+---
+
+### **Issue 6: Refactor Dashboard chart into a reusable BarChart component**
+**Label:** ⚠️ **Help Wanted**
+
+**Reasoning:**  
+- **Scope:** Refactoring across multiple files — extract, create new component, update Dashboard, update exports.
+- **Risk:** Medium. Refactoring carries risk of regression in Dashboard rendering. Requires understanding the current inline implementation.
+- **Context required:** Moderate to high. Contributor needs to:
+  - Understand the current Dashboard and chart implementation
+  - Know the project's component patterns and conventions
+  - Make architectural decisions about BarChart props/API
+- **Why not Good First Issue:** A newcomer might extract the chart incorrectly, miss edge cases in the current implementation, or design a BarChart API that conflicts with future UI needs. The maintainer would need to discuss the design before/during review.
+
+---
+
+### **Issue 7: Replace hardcoded API base URL with environment-based configuration**
+**Label:** ✅ **Good First Issue**
+
+**Reasoning:**  
+- **Scope:** Straightforward — update api.ts to use `import.meta.env.VITE_API_BASE_URL`, update README with documentation.
+- **Risk:** Very low. Configuration changes don't affect logic; defaults can be maintained for backward compatibility.
+- **Context required:** Very low. Newcomer just needs to know about Vite's environment variables and the current api.ts structure.
+- **Maintainer confidence:** Very high. The change is mechanical and obviously correct.
+
+---
+
+### **Issue 8: Implement authentication flow and token storage**
+**Label:** ⚠️ **Help Wanted**
+
+**Reasoning:**  
+- **Scope:** Large and multifaceted — login form, secure token storage, token injection, refresh logic, logout behavior.
+- **Risk:** High. Security-critical feature. Incorrect implementation can expose tokens, enable CSRF/XSS attacks, or leak credentials.
+- **Context required:** High. Contributor needs:
+  - Understanding of authentication patterns (Bearer tokens, refresh tokens, etc.)
+  - Knowledge of the backend auth system and API contract
+  - Familiarity with secure storage mechanisms in web apps (memory vs localStorage vs sessionStorage trade-offs)
+  - The current API service layer structure
+- **Why not Good First Issue:** A newcomer might store tokens insecurely, fail to handle refresh, or introduce regressions in existing API calls. This requires architectural decisions and deep security knowledge. A maintainer would want to discuss design before implementation.
+
+---
+
+### **Issue 9: Add server-side validation and sanitization**
+**Label:** ⚠️ **Help Wanted** (or **Neither** if frontend-only)
+
+**Reasoning:**  
+- **Scope:** Cross-endpoint implementation — requires changes to backend/API to validate and sanitize user inputs.
+- **Risk:** High. Security-critical. XSS and injection vulnerabilities have serious consequences.
+- **Context required:** High (backend-specific). Contributor needs:
+  - Understanding of the backend framework and validation library being used
+  - Knowledge of sanitization patterns and security best practices
+  - Familiarity with the existing API error response shape
+  - Knowledge of the backend's data models and persistence layer
+- **Why not Good First Issue:** This is fundamentally a backend issue. If your frontend team includes backend developers, this is **Help Wanted**. If this is a frontend-only repo, this might be **Neither** (out of scope). A frontend newcomer should not attempt this.
+
+---
+
+### **Issue 10: Refactor global state—introduce a store for theme and preferences**
+**Label:** ⚠️ **Help Wanted**
+
+**Reasoning:**  
+- **Scope:** Architectural refactoring — choose/introduce a state solution, implement store, refactor existing usage.
+- **Risk:** Medium-high. Global state affects potentially many components. Choice of solution (Context vs Redux vs Zustand) affects the entire codebase.
+- **Context required:** High. Contributor needs:
+  - Understanding of the current codebase and existing preference usage
+  - Knowledge of state management patterns in React
+  - Alignment with project's technical decisions and philosophy
+  - Ability to refactor multiple components consistently
+- **Why not Good First Issue:** This requires upfront design discussion. A newcomer might choose a solution that conflicts with the project's future direction or doesn't match the team's preferences. Maintainer should guide the approach.
+
+---
+
+### **Issue 11: Improve Input component—support prefix/suffix slots and clear button**
+**Label:** ✅ **Good First Issue**
+
+**Reasoning:**  
+- **Scope:** Well-bounded — extend Input component with optional features; keep existing API intact.
+- **Risk:** Low. The issue explicitly requires no-breaking-changes. New features are additive.
+- **Context required:** Low to moderate. Newcomer needs to:
+  - Understand the current Input component
+  - Know how to use React render props or children patterns
+  - Understand accessibility (focusable elements, aria-labels)
+- **Maintainer confidence:** Reasonable. The requirements are clear. New features are isolated and easy to test.
+
+---
+
+## Summary Table
+
+| Issue | Label | Risk Level | Context Required |
+|-------|-------|------------|------------------|
+| 1. aria-labels | ✅ Good First Issue | Very Low | Very Low |
+| 2. Contributing.md bugs section | ✅ Good First Issue | None | Minimal |
+| 3. Unit tests for utils | ✅ Good First Issue | Very Low | Low–Moderate |
+| 4. Focus trap in Modal | ⚠️ Help Wanted | Medium-High | Moderate–High |
+| 5. Button loading/disabled | ✅ Good First Issue | Low | Low |
+| 6. Extract BarChart | ⚠️ Help Wanted | Medium | Moderate–High |
+| 7. Env-based API config | ✅ Good First Issue | Very Low | Very Low |
+| 8. Authentication flow | ⚠️ Help Wanted | High | High |
+| 9. Server validation/sanitization | ⚠️ Help Wanted | High | High (Backend) |
+| 10. Global state refactor | ⚠️ Help Wanted | Medium-High | High |
+| 11. Input prefix/suffix/clear | ✅ Good First Issue | Low | Low–Moderate |
+
+**Good First Issues (6):** 1, 2, 3, 5, 7, 11  
+**Help Wanted (5):** 4, 6, 8, 9, 10
